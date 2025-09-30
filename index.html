@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Kitob Tavsiyasi</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .container {
+      background: #fff;
+      padding: 30px;
+      border-radius: 15px;
+      width: 100%;
+      max-width: 500px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+    h2 {
+      text-align: center;
+      color: #333;
+    }
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+      color: #444;
+    }
+    select, input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+    button {
+      margin-top: 20px;
+      width: 100%;
+      padding: 12px;
+      background: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover {
+      background: #45a049;
+    }
+    .results {
+      margin-top: 25px;
+      padding: 15px;
+      background: #f9f9f9;
+      border-radius: 10px;
+      border: 1px solid #ddd;
+    }
+    .book {
+      margin: 10px 0;
+      padding: 8px;
+      border-left: 4px solid #4CAF50;
+      background: #fff;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>📖 AI Kitob Tavsiyasi</h2>
+    <form id="recommendationForm">
+      <label>Yoshingiz</label>
+      <select id="age">
+        <option value="bolalar">7-12 yosh</option>
+        <option value="o'smir">13-18 yosh</option>
+        <option value="yoshlar">19-30 yosh</option>
+        <option value="kattalar">31+ yosh</option>
+      </select>
+
+      <label>Yoqtirgan rangingiz</label>
+      <select id="color">
+        <option value="qizil">Qizil</option>
+        <option value="ko'k">Ko'k</option>
+        <option value="yashil">Yashil</option>
+        <option value="sariq">Sariq</option>
+      </select>
+
+      <label>Kasbingiz</label>
+      <select id="job">
+        <option value="talaba">Talaba</option>
+        <option value="o'qituvchi">O'qituvchi</option>
+        <option value="dasturchi">Dasturchi</option>
+        <option value="boshqa">Boshqa</option>
+      </select>
+
+      <label>Qiziqishingiz</label>
+      <select id="interest">
+        <option value="adabiyot">Adabiyot</option>
+        <option value="tarix">Tarix</option>
+        <option value="ilm-fan">Ilm-fan</option>
+        <option value="biznes">Biznes</option>
+      </select>
+
+      <label>Tillar</label>
+      <select id="language">
+        <option value="uz">O'zbek</option>
+        <option value="ru">Rus</option>
+        <option value="en">Ingliz</option>
+      </select>
+
+      <button type="submit">📚 Kitob tavsiyasi</button>
+    </form>
+
+    <div id="results" class="results" style="display:none;"></div>
+  </div>
+
+  <script>
+    const books = {
+      "bolalar": [
+        {title: "Sariq devni minib", author: "Xudoyberdi To‘xtaboyev"},
+        {title: "Sehrli qalpoqcha", author: "Hamidulla Qodiriy"}
+      ],
+      "o'smir": [
+        {title: "Harry Potter", author: "J.K. Rowling"},
+        {title: "Alkimyogar", author: "Paulo Coelho"}
+      ],
+      "yoshlar": [
+        {title: "Rich Dad, Poor Dad", author: "Robert Kiyosaki"},
+        {title: "Oq kema", author: "Chingiz Aytmatov"}
+      ],
+      "kattalar": [
+        {title: "Jinoyat va jazo", author: "Fyodor Dostoyevskiy"},
+        {title: "1984", author: "George Orwell"}
+      ]
+    };
+
+    document.getElementById("recommendationForm").addEventListener("submit", function(e){
+      e.preventDefault();
+
+      const age = document.getElementById("age").value;
+      const resultsDiv = document.getElementById("results");
+      resultsDiv.style.display = "block";
+      resultsDiv.innerHTML = "<h3>📚 Siz uchun tavsiya qilingan kitoblar:</h3>";
+
+      // Random kitoblar tanlash
+      let selectedBooks = books[age];
+      selectedBooks.forEach(b => {
+        resultsDiv.innerHTML += `<div class="book"><b>${b.title}</b> – ${b.author}</div>`;
+      });
+    });
+  </script>
+</body>
+</html>
