@@ -3,155 +3,165 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AI Kitob Tavsiyasi</title>
+  <title>Kitob Tavsiya Tizimi</title>
   <style>
     body {
       font-family: Arial, sans-serif;
-      background: linear-gradient(135deg, #74ebd5, #ACB6E5);
-      margin: 0;
-      padding: 0;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 100vh;
+      background: #f9f9f9;
+      padding: 20px;
     }
-    .container {
-      background: #fff;
-      padding: 30px;
-      border-radius: 15px;
-      width: 100%;
-      max-width: 500px;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
-    }
-    h2 {
+    h1 {
       text-align: center;
-      color: #333;
+      color: #2c3e50;
+    }
+    form {
+      max-width: 500px;
+      margin: 0 auto;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
     }
     label {
       display: block;
-      margin-top: 15px;
+      margin: 10px 0 5px;
       font-weight: bold;
-      color: #444;
     }
-    select, input {
+    select, button {
       width: 100%;
-      padding: 10px;
-      margin-top: 5px;
-      border-radius: 8px;
-      border: 1px solid #ccc;
-    }
-    button {
-      margin-top: 20px;
-      width: 100%;
-      padding: 12px;
-      background: #4CAF50;
-      color: white;
-      border: none;
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 16px;
-    }
-    button:hover {
-      background: #45a049;
-    }
-    .results {
-      margin-top: 25px;
-      padding: 15px;
-      background: #f9f9f9;
-      border-radius: 10px;
-      border: 1px solid #ddd;
-    }
-    .book {
-      margin: 10px 0;
       padding: 8px;
-      border-left: 4px solid #4CAF50;
-      background: #fff;
+      margin-bottom: 15px;
+    }
+    #result {
+      max-width: 600px;
+      margin: 20px auto;
+      padding: 15px;
+      background: #ecf0f1;
+      border-radius: 8px;
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <h2>📖 AI Kitob Tavsiyasi</h2>
-    <form id="recommendationForm">
-      <label>Yoshingiz</label>
-      <select id="age">
-        <option value="bolalar">7-12 yosh</option>
-        <option value="o'smir">13-18 yosh</option>
-        <option value="yoshlar">19-30 yosh</option>
-        <option value="kattalar">31+ yosh</option>
-      </select>
+  <h1>📚 Kitob Tavsiya Tizimi</h1>
 
-      <label>Yoqtirgan rangingiz</label>
-      <select id="color">
-        <option value="qizil">Qizil</option>
-        <option value="ko'k">Ko'k</option>
-        <option value="yashil">Yashil</option>
-        <option value="sariq">Sariq</option>
-      </select>
+  <form id="surveyForm">
+    <label>Yoshingiz:</label>
+    <select id="age">
+      <option value="bolalar">7-14</option>
+      <option value="yoshlar">15-25</option>
+      <option value="katta">26-50</option>
+      <option value="qariya">50+</option>
+    </select>
 
-      <label>Kasbingiz</label>
-      <select id="job">
-        <option value="talaba">Talaba</option>
-        <option value="o'qituvchi">O'qituvchi</option>
-        <option value="dasturchi">Dasturchi</option>
-        <option value="boshqa">Boshqa</option>
-      </select>
+    <label>Kasbingiz:</label>
+    <select id="job">
+      <option value="talaba">Talaba</option>
+      <option value="oqituvchi">O‘qituvchi</option>
+      <option value="muhandis">Muhandis</option>
+      <option value="boshqa">Boshqa</option>
+    </select>
 
-      <label>Qiziqishingiz</label>
-      <select id="interest">
-        <option value="adabiyot">Adabiyot</option>
-        <option value="tarix">Tarix</option>
-        <option value="ilm-fan">Ilm-fan</option>
-        <option value="biznes">Biznes</option>
-      </select>
+    <label>Qiziqishingiz:</label>
+    <select id="interest">
+      <option value="tarix">Tarix</option>
+      <option value="adabiyot">Adabiyot</option>
+      <option value="fantastika">Fantastika</option>
+      <option value="ilmiy">Ilmiy kitoblar</option>
+    </select>
 
-      <label>Tillar</label>
-      <select id="language">
-        <option value="uz">O'zbek</option>
-        <option value="ru">Rus</option>
-        <option value="en">Ingliz</option>
-      </select>
+    <label>Yoqtirgan rangingiz:</label>
+    <select id="color">
+      <option value="qizil">Qizil</option>
+      <option value="ko‘k">Ko‘k</option>
+      <option value="yashil">Yashil</option>
+      <option value="sariq">Sariq</option>
+    </select>
 
-      <button type="submit">📚 Kitob tavsiyasi</button>
-    </form>
+    <label>Tillarni bilasizmi?</label>
+    <select id="language">
+      <option value="uz">O‘zbek</option>
+      <option value="ru">Rus</option>
+      <option value="en">Ingliz</option>
+    </select>
 
-    <div id="results" class="results" style="display:none;"></div>
-  </div>
+    <button type="button" onclick="suggestBooks()">📖 Kitob Tavsiyasi</button>
+  </form>
+
+  <div id="result"></div>
 
   <script>
     const books = {
-      "bolalar": [
-        {title: "Sariq devni minib", author: "Xudoyberdi To‘xtaboyev"},
-        {title: "Sehrli qalpoqcha", author: "Hamidulla Qodiriy"}
+      bolalar: [
+        { title: "Shum bola", author: "G‘afur G‘ulom" },
+        { title: "Sariq devni minib", author: "Xudoyberdi To‘xtaboyev" },
+        { title: "O‘tkan kunlar", author: "Abdulla Qodiriy" }
       ],
-      "o'smir": [
-        {title: "Harry Potter", author: "J.K. Rowling"},
-        {title: "Alkimyogar", author: "Paulo Coelho"}
+      yoshlar: [
+        { title: "Yulduzli tunlar", author: "Pirimqul Qodirov" },
+        { title: "Ikki eshik orasi", author: "O‘tkir Hoshimov" },
+        { title: "Oq kema", author: "Chingiz Aytmatov" }
       ],
-      "yoshlar": [
-        {title: "Rich Dad, Poor Dad", author: "Robert Kiyosaki"},
-        {title: "Oq kema", author: "Chingiz Aytmatov"}
+      katta: [
+        { title: "Ulug‘bek xazinasi", author: "Odil Yoqubov" },
+        { title: "Kecha va kunduz", author: "Cho‘lpon" },
+        { title: "Mehrobdan chayon", author: "Abdulla Qodiriy" }
       ],
-      "kattalar": [
-        {title: "Jinoyat va jazo", author: "Fyodor Dostoyevskiy"},
-        {title: "1984", author: "George Orwell"}
+      qariya: [
+        { title: "Boburnoma", author: "Zahiriddin Muhammad Bobur" },
+        { title: "Qutlug‘ qon", author: "Oybek" },
+        { title: "Urush va tinchlik", author: "Lev Tolstoy" }
+      ],
+      tarix: [
+        { title: "Jahon tarixi", author: "Umumiy" },
+        { title: "Buyuk imperiyalar", author: "Tarixchilar" }
+      ],
+      adabiyot: [
+        { title: "O‘tkan kunlar", author: "Abdulla Qodiriy" },
+        { title: "Kecha va kunduz", author: "Cho‘lpon" }
+      ],
+      fantastika: [
+        { title: "1984", author: "Jorj Oruell" },
+        { title: "Mars odamlari", author: "Rey Bredberi" }
+      ],
+      ilmiy: [
+        { title: "Qisqa tarix", author: "Stiven Xoking" },
+        { title: "Koinot sirlari", author: "Astrofiziklar" }
       ]
     };
 
-    document.getElementById("recommendationForm").addEventListener("submit", function(e){
-      e.preventDefault();
-
+    function suggestBooks() {
       const age = document.getElementById("age").value;
-      const resultsDiv = document.getElementById("results");
-      resultsDiv.style.display = "block";
-      resultsDiv.innerHTML = "<h3>📚 Siz uchun tavsiya qilingan kitoblar:</h3>";
+      const job = document.getElementById("job").value;
+      const interest = document.getElementById("interest").value;
+      const color = document.getElementById("color").value;
+      const language = document.getElementById("language").value;
 
-      // Random kitoblar tanlash
-      let selectedBooks = books[age];
-      selectedBooks.forEach(b => {
-        resultsDiv.innerHTML += `<div class="book"><b>${b.title}</b> – ${b.author}</div>`;
+      let suggestions = [];
+
+      // Yoshga qarab
+      if (books[age]) suggestions = suggestions.concat(books[age]);
+
+      // Qiziqishga qarab
+      if (books[interest]) suggestions = suggestions.concat(books[interest]);
+
+      // Tilga qarab qo‘shimcha kitoblar
+      if (language === "ru") {
+        suggestions.push({ title: "Prestuplenie i nakazanie", author: "F. Dostoyevskiy" });
+      }
+      if (language === "en") {
+        suggestions.push({ title: "Hamlet", author: "W. Shakespeare" });
+      }
+
+      // 8 ta tavsiya
+      const shuffled = suggestions.sort(() => 0.5 - Math.random());
+      const selected = shuffled.slice(0, 8);
+
+      const resultDiv = document.getElementById("result");
+      resultDiv.innerHTML = "<h3>Tavsiya etilgan kitoblar:</h3>";
+      selected.forEach(book => {
+        resultDiv.innerHTML += `<p><strong>${book.title}</strong> — ${book.author}</p>`;
       });
-    });
+    }
   </script>
 </body>
 </html>
